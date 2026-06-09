@@ -1,0 +1,380 @@
+<!doctype html><html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เครื่องมือออกแบบนั่งร้านญี่ปุ่น (สด)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#12314f;--steel:#2f6da3;--brace:#c2502a;--deck:#e0892f;--tie:#8a1f4a;
+--ink:#1a2733;--muted:#5e6b78;--line:#d6dee7;--bg:#eef2f7;--card:#fff;
+--ok:#1f7a4d;--okbg:#e3f3ea;--warn:#b9760a;--warnbg:#fbeed5;--bad:#b3261e;--badbg:#fbe3e1}
+body{font-family:'Sarabun',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+h1,h2,h3,.mono,.stat .v,th{font-family:'Chakra Petch',sans-serif}
+.topbar{background:linear-gradient(135deg,#0e2843,#1d4a72);color:#eaf2fa;padding:16px 22px;
+ display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:relative;overflow:hidden}
+.topbar:before{content:"";position:absolute;inset:0;opacity:.10;
+ background-image:linear-gradient(#9fd0ff 1px,transparent 1px),linear-gradient(90deg,#9fd0ff 1px,transparent 1px);background-size:24px 24px}
+.topbar h1{font-size:21px;font-weight:600;z-index:1}
+.topbar .sub{font-size:13px;color:#bcd6ee;z-index:1;text-align:right}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;
+ box-shadow:0 1px 3px rgba(18,49,79,.05)}
+.ctrl-row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:600}
+.field .big{font-family:'Chakra Petch';font-size:20px;color:var(--navy);font-weight:600}
+input[type=range]{width:200px;accent-color:var(--steel)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:8px 16px;font-family:'Sarabun';font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--navy);color:#fff;font-weight:600}
+.num{width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-family:'Chakra Petch';font-size:18px;text-align:center;color:var(--navy)}
+details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details summary{cursor:pointer;font-size:13.5px;color:var(--steel);font-weight:600;font-family:'Chakra Petch'}
+.adv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 16px;margin-top:12px}
+.adv .field input{width:90px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;font-size:14px;text-align:right;font-family:'Sarabun'}
+.adv .field label{font-size:11.5px}
+.btns{display:flex;gap:10px;margin-left:auto}
+.btn{border:1px solid var(--steel);background:#fff;color:var(--steel);padding:8px 14px;border-radius:9px;
+ font-family:'Chakra Petch';font-size:13px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--steel);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(18,49,79,.05)}
+.card .hd{background:var(--navy);color:#fff;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.card .hd .t{font-family:'Chakra Petch';font-size:19px;font-weight:600}
+.card .hd .s{font-size:12.5px;color:#a9c8e4;text-align:right}
+.layout{display:grid;grid-template-columns:330px 1fr}
+.draw{border-right:1px solid var(--line);background:#fbfcfe;padding:14px;display:flex;align-items:center;justify-content:center}
+.draw svg{max-width:100%;max-height:64vh;width:auto;height:auto}
+.info{padding:18px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#f7fafd;border:1px solid var(--line);border-radius:11px;padding:13px 16px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:23px;color:var(--navy);font-weight:600;line-height:1.2}
+.stat .u{font-size:11.5px;color:var(--muted)}
+.callout{border-left:4px solid var(--steel);background:#f0f6fc;padding:11px 15px;border-radius:0 9px 9px 0;margin:14px 0;font-size:14.5px}
+.callout.ok{border-color:var(--ok);background:var(--okbg)}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg)}
+.callout b{font-family:'Chakra Petch'}
+h3{font-size:16px;color:var(--steel);margin:16px 0 8px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef3f9;color:var(--navy);font-size:12.5px}
+td.r,th.r{text-align:right}
+tr:last-child td{border-bottom:none}
+tfoot td{font-family:'Chakra Petch';font-weight:600;background:#f3f7fb}
+ul{margin:10px 0 2px 18px}li{margin-bottom:5px;font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:15px;height:4px;border-radius:2px}
+.disc{font-size:12.5px;color:var(--bad);background:var(--badbg);border:1px solid #f3b7b2;border-radius:10px;padding:11px 15px;margin-top:14px}
+.swl{border:1.5px solid var(--steel);background:#f3f8fc;border-radius:12px;padding:14px 16px;margin:14px 0}
+.swl-h{font-family:'Chakra Petch';font-weight:600;color:var(--navy);font-size:15.5px;margin-bottom:10px}
+.exp{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.exp summary{cursor:pointer;font-family:'Chakra Petch';font-weight:600;color:var(--steel);font-size:14px}
+.exp td:first-child{font-weight:600;white-space:nowrap}
+.exp td:last-child{color:var(--ok)}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.draw{border-right:none;border-bottom:1px solid var(--line)}.draw svg{max-height:52vh}}
+@media print{body{background:#fff}.controls,.btns{display:none}.card{border:none}}
+</style></head>
+<body>
+<div class="topbar">
+  <h1 id="hdrTitle">เครื่องมือออกแบบนั่งร้านญี่ปุ่น</h1>
+  <div class="sub" id="hdrSub"></div>
+</div>
+<div class="wrap">
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <div class="field">
+        <label>จำนวนชั้น (ลิฟต์)</label>
+        <div style="display:flex;align-items:center;gap:12px">
+          <input type="range" id="nRange" min="1" max="10" step="1" value="2">
+          <input type="number" id="nNum" class="num" min="1" max="10" value="2">
+        </div>
+      </div>
+      <div class="field">
+        <label>ฐานรองล่าง</label>
+        <div class="seg" id="baseSeg">
+          <button data-v="caster" class="on">ล้อพร้อมเบรก</button>
+          <button data-v="jack">แจ็คปรับระดับ</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>สภาพติดตั้ง</label>
+        <div class="seg" id="instSeg">
+          <button data-v="กลางแจ้ง" class="on">กลางแจ้ง</button>
+          <button data-v="ในอาคาร">ในอาคาร</button>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="dlSvg">บันทึกแบบ (SVG)</button>
+        <button class="btn" id="prn">พิมพ์ / PDF</button>
+      </div>
+    </div>
+    <details>
+      <summary>ตั้งค่าขั้นสูง (ขนาดโครง · น้ำหนัก · ราคา)</summary>
+      <div class="adv" id="adv"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="hd">
+      <div class="t" id="cardTitle">รุ่น 2 ชั้น</div>
+      <div class="s" id="cardSub"></div>
+    </div>
+    <div class="layout">
+      <div class="draw"><div id="svgBox" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="info">
+        <div class="grid2" id="stats"></div>
+        <div id="stability"></div>
+        <div class="swl" id="swl"></div>
+        <h3>รายการวัสดุ (BOM)</h3>
+        <table id="bom"><thead><tr><th>รายการ</th><th class="r">จำนวน</th><th>หมายเหตุ</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td>รวม</td><td class="r" id="bomQty"></td><td id="bomCost"></td></tr></tfoot>
+        </table>
+        <ul id="notes"></ul>
+        <div class="legend">
+          <span><i class="sw" style="background:#12314f"></i>เสา</span>
+          <span><i class="sw" style="background:#2f6da3"></i>คานยึด</span>
+          <span><i class="sw" style="background:#c2502a"></i>กากบาท</span>
+          <span><i class="sw" style="background:#e0892f"></i>พื้น/ชานพัก</span>
+          <span><i class="sw" style="background:#8a1f4a"></i>จุดยึดโยง</span>
+        </div>
+        <div class="disc">⚠ แบบ/ค่าเป็นเบื้องต้น ก่อนติดตั้งจริงต้องให้วิศวกรโยธา (กว.) คำนวณและลงนามรับรอง ตามประกาศกรมสวัสดิการฯ พ.ศ. 2564 โดยเฉพาะรุ่นสูง (4/6/8 ชั้น)</div>
+        <details class="exp"><summary>คำอธิบายแต่ละช่อง (กดเพื่อดู)</summary>
+        <table style="margin-top:8px"><thead><tr><th>ช่อง</th><th>ความหมาย</th><th>ค่าแนะนำ/ปลอดภัย</th></tr></thead><tbody>
+          <tr><td>จำนวนชั้น</td><td>จำนวนลิฟต์ซ้อนกัน (1 ลิฟต์ = 1.70 ม.)</td><td>1–8 (>6 ต้องวิศวกร)</td></tr>
+          <tr><td>ฐานรองล่าง</td><td>ล้อเบรก = เคลื่อนที่ / แจ็ค = อยู่กับที่</td><td>>2 ชั้นใช้แจ็ค+ยึดโยง</td></tr>
+          <tr><td>สภาพติดตั้ง</td><td>กำหนดเกณฑ์ตั้งอิสระ (ลมมีผล)</td><td>กลางแจ้ง 3:1 · ในอาคาร 3.5:1</td></tr>
+          <tr><td>น้ำหนักบรรทุกออกแบบ</td><td>ระดับงานต่อพื้นที่ (กก./ตร.ม.)</td><td>75/150/200/300</td></tr>
+          <tr><td>น้ำหนักต่อคน+PPE</td><td>คน 1 คน รวมชุด+เครื่องมือติดตัว</td><td>80–100 กก.</td></tr>
+          <tr><td>จำนวนพื้นใช้พร้อมกัน</td><td>พื้นที่มีคน/ของในเวลาเดียวกัน</td><td>พยายามใช้ทีละพื้น</td></tr>
+          <tr><td>อัตราส่วน สูง:ฐานแคบ</td><td>ตัวชี้การพลิกคว่ำ</td><td>≤ เกณฑ์จึงตั้งอิสระ</td></tr>
+          <tr><td>SWL/พื้น 1 ช่อง</td><td>น้ำหนักคน+ของที่วางได้ต่อพื้น 1 ช่อง</td><td>ออกแบบ × พื้นที่</td></tr>
+          <tr><td>ใช้กำลังขา</td><td>น้ำหนักรวมลงโครง ÷ กำลัง 4 ขา</td><td>≤ 100%</td></tr>
+        </tbody></table></details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = {
+  n:2, base:'caster', install:'กลางแจ้ง',
+  W:1.219, lift:1.70, bay:1.829, guard:1.00, jackH:0.30,
+  LLtop:250, LLland:75, legCap:2500, tieSp:3.40,
+  duty:200, personW:100, nPlat:1,
+  wt:{frame:9.5,brace:3.5,cap:2.0,pin:0.5,plank:13,jack:3.5,caster:4.0,rail:8.0,out:5.0,tie:1.5},
+  price:{frame:550,brace:180,cap:150,pin:25,plank:900,jack:250,caster:320,rail:450,out:350,tie:120}
+};
+const COL={navy:'#12314f',steel:'#2f6da3',brace:'#c2502a',deck:'#e0892f',tie:'#8a1f4a',dim:'#7d8a99',grid:'#dfe6ee',line:'#1d3f63'};
+const fmt=(x,d=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+function compute(s){
+  const frameH=s.n*s.lift;
+  const workH=frameH;                       // พื้นทำงานบนสุด (เหนือฐาน)
+  const totalH=s.jackH+frameH+s.guard;
+  const narrow=Math.min(s.W,s.bay);
+  const ratio=frameH/narrow;
+  const limit=s.install==='ในอาคาร'?3.5:3.0;
+  const free=ratio<=limit;
+  const landings=Math.max(0,Math.floor((s.n-1)/2));
+  let tieLifts=[];
+  if(!free){ for(let L=2;L<=s.n;L+=2) tieLifts.push(L); if(tieLifts.length===0) tieLifts=[s.n]; }
+  const tiePts=tieLifts.length*2;
+  // verdict
+  let v,vc;
+  if(free){v='ตั้งอิสระ/ติดล้อได้';vc='ok';}
+  else if(s.n<=4){v='ต้องขยายฐาน / ยึดโยง';vc='warn';}
+  else if(s.n<=6){v='ต้องยึดโยงโครงสร้าง (บังคับ)';vc='warn';}
+  else {v='ต้องยึดโยง + วิศวกรลงนาม';vc='bad';}
+  // BOM
+  const baseName=s.base==='caster'?'ฐานล่าง: ล้อพร้อมเบรก':'ฐานล่าง: แจ็คปรับระดับ';
+  const baseW=s.base==='caster'?s.wt.caster:s.wt.jack;
+  const baseP=s.base==='caster'?s.price.caster:s.price.jack;
+  const platforms=1+landings;
+  const rows=[
+    ['ขาตั้งโครง 1,219 × 1,700 มม.',2*s.n,'2 ต้น/ลิฟต์',s.wt.frame,s.price.frame],
+    ['กากบาท (X-Brace) ช่วง 1,829',2*s.n,'2 ชิ้น/ลิฟต์',s.wt.brace,s.price.brace],
+    ['ฝาครอบ/คานยึดบน 1,829',s.n,'เพิ่มความแข็งเกร็ง',s.wt.cap,s.price.cap],
+    ['ข้อต่อ (Joint Pin)',4*Math.max(0,s.n-1),'ต่อระหว่างลิฟต์',s.wt.pin,s.price.pin],
+    [baseName,4,'ปรับระดับ/รับน้ำหนัก',baseW,baseP],
+    ['แผ่นทางเดิน 450 × 1,829 มม.',3+landings*3,'ปูเต็มพื้นทำงาน + ชานพัก',s.wt.plank,s.price.plank],
+    ['ชุดราวกันตก + ขอบกันของตก',platforms,'รอบพื้นทุกระดับ (ระดับ)',s.wt.rail,s.price.rail],
+    ['ขาค้ำยัน (Outrigger)',4,free?'แนะนำ (โดยเฉพาะกลางแจ้ง)':'ขยายฐาน/กันพลิก',s.wt.out,s.price.out],
+    ['จุดยึดโยงโครงสร้าง',free?0:tiePts,free?'ไม่บังคับ':'ทุก 2 ลิฟต์ (≤ 3.4 ม.)',s.wt.tie,s.price.tie],
+  ];
+  let DL=0,cost=0,qtySum=0;
+  rows.forEach(r=>{DL+=r[1]*r[3];cost+=r[1]*r[4];qtySum+=r[1];});
+  const LL=s.LLtop+landings*s.LLland;
+  const total=DL+LL, perLeg=total/4, util=perLeg/s.legCap;
+  // ----- น้ำหนักบรรทุกปลอดภัย (คน + อุปกรณ์) -----
+  const area=s.W*s.bay;
+  const swlPlat=s.duty*area;
+  const persons=Math.floor(swlPlat/s.personW);
+  const equip2=Math.max(0,swlPlat-2*s.personW);
+  const swlTotal=swlPlat*s.nPlat;
+  const legCap4=s.legCap*4;
+  const legLoad=DL+swlTotal;
+  const legUtil=legLoad/legCap4;
+  const swlOk=legUtil<=1;
+  return {frameH,workH,totalH,narrow,ratio,limit,free,landings,tieLifts,tiePts,v,vc,rows,DL,LL,total,perLeg,util,cost,qtySum,
+          area,swlPlat,persons,equip2,swlTotal,legUtil,swlOk};
+}
+
+/* ---------- SVG drawing ---------- */
+function arrow(x,y,ang){const a=ang*Math.PI/180;
+  return `<path d="M${x},${y} L${x+8*Math.cos(a+0.4)},${y+8*Math.sin(a+0.4)} M${x},${y} L${x+8*Math.cos(a-0.4)},${y+8*Math.sin(a-0.4)}" stroke="${COL.dim}" stroke-width="1.1" fill="none"/>`;}
+function vdim(x,y1,y2,t){const ym=(y1+y2)/2;
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${COL.dim}" stroke-width="1.1"/>${arrow(x,y1,90)}${arrow(x,y2,-90)}<text x="${x-6}" y="${ym}" fill="${COL.dim}" font-size="12.5" text-anchor="middle" transform="rotate(-90 ${x-6} ${ym})">${t}</text>`;}
+function hdim(y,x1,x2,t){
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${COL.dim}" stroke-width="1.1"/>${arrow(x1,y,180)}${arrow(x2,y,0)}<text x="${(x1+x2)/2}" y="${y-5}" fill="${COL.dim}" font-size="12.5" text-anchor="middle">${t}</text>`;}
+
+function buildSVG(s,d){
+  const sc=44, liftpx=s.lift*sc, wpx=s.bay*sc, guardpx=s.guard*sc, jackpx=Math.max(s.jackH*sc,12);
+  const left=130, right=d.tieLifts.length?190:110, top=64, bottom=110;
+  const xL=left, xR=left+wpx, base_y=top+guardpx+s.n*liftpx;
+  const W=xR+right, H=base_y+jackpx+bottom;
+  const ly=i=>base_y-i*liftpx;
+  let e=[`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Sarabun,sans-serif" id="theSVG">`];
+  e.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#fbfcfe"/>`);
+  e.push(`<g stroke="${COL.grid}" stroke-width="0.7">`);
+  for(let x=0;x<W;x+=20)e.push(`<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`);
+  for(let y=0;y<H;y+=20)e.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`);
+  e.push('</g>');
+  // ground
+  e.push(`<line x1="${xL-40}" y1="${base_y}" x2="${xR+40}" y2="${base_y}" stroke="${COL.navy}" stroke-width="2.4"/>`);
+  for(let hx=xL-38;hx<xR+40;hx+=11)e.push(`<line x1="${hx}" y1="${base_y}" x2="${hx-9}" y2="${base_y+9}" stroke="${COL.navy}" stroke-width="1"/>`);
+  // lifts
+  for(let i=0;i<s.n;i++){const yb=ly(i),yt=ly(i+1);
+    e.push(`<line x1="${xL}" y1="${yb}" x2="${xR}" y2="${yt}" stroke="${COL.brace}" stroke-width="2"/>`);
+    e.push(`<line x1="${xR}" y1="${yb}" x2="${xL}" y2="${yt}" stroke="${COL.brace}" stroke-width="2"/>`);
+    e.push(`<line x1="${xL}" y1="${yt}" x2="${xR}" y2="${yt}" stroke="${COL.steel}" stroke-width="2.4"/>`);
+  }
+  e.push(`<line x1="${xL}" y1="${base_y}" x2="${xR}" y2="${base_y}" stroke="${COL.steel}" stroke-width="2.4"/>`);
+  e.push(`<line x1="${xL}" y1="${base_y}" x2="${xL}" y2="${ly(s.n)}" stroke="${COL.navy}" stroke-width="3.4"/>`);
+  e.push(`<line x1="${xR}" y1="${base_y}" x2="${xR}" y2="${ly(s.n)}" stroke="${COL.navy}" stroke-width="3.4"/>`);
+  // platforms
+  const plat=new Set([s.n]);for(let k=1;k<=d.landings;k++)plat.add(2*k);
+  plat.forEach(lev=>{const y=ly(lev);
+    e.push(`<rect x="${xL-3}" y="${y-7}" width="${wpx+6}" height="7" fill="${COL.deck}" opacity="0.92"/>`);
+    for(let hx=xL;hx<xR;hx+=9)e.push(`<line x1="${hx}" y1="${y-7}" x2="${hx+5}" y2="${y}" stroke="#9c5410" stroke-width="0.8"/>`);
+  });
+  // guardrail
+  const ytop=ly(s.n),yr1=ytop-guardpx,yr2=ytop-guardpx*0.5;
+  e.push(`<line x1="${xL}" y1="${ytop}" x2="${xL}" y2="${yr1}" stroke="${COL.navy}" stroke-width="2.6"/>`);
+  e.push(`<line x1="${xR}" y1="${ytop}" x2="${xR}" y2="${yr1}" stroke="${COL.navy}" stroke-width="2.6"/>`);
+  e.push(`<line x1="${xL}" y1="${yr1}" x2="${xR}" y2="${yr1}" stroke="${COL.navy}" stroke-width="2.2"/>`);
+  e.push(`<line x1="${xL}" y1="${yr2}" x2="${xR}" y2="${yr2}" stroke="${COL.navy}" stroke-width="1.8"/>`);
+  e.push(`<rect x="${xL}" y="${ytop-12}" width="${wpx}" height="6" fill="${COL.navy}" opacity="0.5"/>`);
+  e.push(`<text x="${xR+8}" y="${yr1+4}" fill="${COL.navy}" font-size="11">ราวกันตก ~1.00 ม.</text>`);
+  // base
+  [xL,xR].forEach(x=>{
+    if(s.base==='caster'){
+      e.push(`<line x1="${x}" y1="${base_y}" x2="${x}" y2="${base_y+jackpx*0.25}" stroke="${COL.navy}" stroke-width="2.6"/>`);
+      e.push(`<circle cx="${x}" cy="${base_y+jackpx*0.7}" r="${jackpx*0.55}" fill="none" stroke="${COL.navy}" stroke-width="2.2"/>`);
+    }else{
+      e.push(`<line x1="${x}" y1="${base_y}" x2="${x}" y2="${base_y+jackpx}" stroke="${COL.navy}" stroke-width="2.6"/>`);
+      e.push(`<rect x="${x-13}" y="${base_y+jackpx}" width="26" height="6" fill="${COL.navy}"/>`);
+    }
+  });
+  e.push(`<text x="${(xL+xR)/2}" y="${base_y+jackpx+24}" fill="${COL.muted||'#5e6b78'}" font-size="11" text-anchor="middle">${s.base==='caster'?'ล้อพร้อมเบรก':'แจ็คปรับระดับ'}</text>`);
+  // ties
+  if(d.tieLifts.length){const wx=xR+52;
+    d.tieLifts.forEach(tl=>{const y=ly(tl);
+      e.push(`<line x1="${xR}" y1="${y}" x2="${wx}" y2="${y}" stroke="${COL.tie}" stroke-width="2.4"/>`);
+      e.push(`<circle cx="${xR}" cy="${y}" r="3.4" fill="${COL.tie}"/>`);});
+    const yA=ly(Math.max(...d.tieLifts)),yB=ly(Math.min(...d.tieLifts));
+    e.push(`<line x1="${wx}" y1="${yA-18}" x2="${wx}" y2="${yB+18}" stroke="${COL.tie}" stroke-width="2.6"/>`);
+    for(let hy=yB+14;hy>yA-14;hy-=12)e.push(`<line x1="${wx}" y1="${hy}" x2="${wx+9}" y2="${hy-7}" stroke="${COL.tie}" stroke-width="1"/>`);
+    e.push(`<text x="${wx+4}" y="${yA-22}" fill="${COL.tie}" font-size="11">ยึดโยงโครงสร้าง</text>`);
+  }
+  // dimensions
+  const dimx=xR+(d.tieLifts.length?140:46);
+  e.push(vdim(dimx,ly(s.n),base_y,`รวมโครง ${d.frameH.toFixed(2)} ม.`));
+  e.push(vdim(xL-40,ly(1),base_y,'1.70'));
+  if(s.n>=2)e.push(vdim(xL-40,ly(2),ly(1),'1.70'));
+  e.push(hdim(base_y+jackpx+34,xL,xR,`ช่วง ${s.bay.toFixed(3)} ม.`));
+  for(let i=1;i<=s.n;i++)e.push(`<text x="${(xL+xR)/2}" y="${ly(i)-liftpx/2+4}" fill="${COL.line}" font-size="11" text-anchor="middle" opacity="0.5">ลิฟต์ ${i}</text>`);
+  e.push('</svg>');
+  return e.join('');
+}
+
+/* ---------- render ---------- */
+function render(){
+  const d=compute(S);
+  document.getElementById('hdrSub').textContent=`รุ่น ${S.n} ชั้น · ความสูงรวม ${d.totalH.toFixed(2)} ม.`;
+  document.getElementById('cardTitle').textContent=`รุ่น ${S.n} ชั้น`;
+  document.getElementById('cardSub').innerHTML=`ความสูงโครง ${d.frameH.toFixed(2)} ม. &nbsp;·&nbsp; พื้นทำงาน ≈ ${d.workH.toFixed(2)} ม. &nbsp;·&nbsp; ฐาน ${S.W} × ${S.bay} ม.`;
+  document.getElementById('svgBox').innerHTML=buildSVG(S,d);
+  // stats
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><div class="k">อัตราส่วน สูง:ฐานแคบ</div><div class="v">${d.ratio.toFixed(1)} : 1</div><div class="u">ฐานแคบ ${d.narrow.toFixed(3)} ม. · เกณฑ์ ≤ ${d.limit}</div></div>
+    <div class="stat"><div class="k">น้ำหนักโครงรวม</div><div class="v">≈ ${fmt(d.DL)}</div><div class="u">กก. (โดยประมาณ)</div></div>
+    <div class="stat"><div class="k">น้ำหนักลง 1 ขา</div><div class="v">${fmt(d.perLeg)}</div><div class="u">กก. (DL+LL)/4</div></div>
+    <div class="stat"><div class="k">เทียบกำลังขา ${fmt(S.legCap)} กก.</div><div class="v">${(d.util*100).toFixed(0)}%</div><div class="u">อัตราใช้งาน${d.util<=1?'':' — เกินกำลัง!'}</div></div>`;
+  // stability
+  document.getElementById('stability').innerHTML=`<div class="callout ${d.vc}"><b>เสถียรภาพ:</b> ${d.v}</div>`;
+  // SWL
+  document.getElementById('swl').innerHTML=`
+    <div class="swl-h">น้ำหนักบรรทุกปลอดภัย (คน + อุปกรณ์)</div>
+    <div class="grid2">
+      <div class="stat"><div class="k">SWL ต่อพื้น 1 ช่อง</div><div class="v">${fmt(d.swlPlat)}</div><div class="u">กก. = ${fmt(S.duty)} × ${d.area.toFixed(2)} ตร.ม.</div></div>
+      <div class="stat"><div class="k">รับคนได้สูงสุด ≈</div><div class="v">${d.persons} คน</div><div class="u">@ ${fmt(S.personW)} กก./คน · จริงจำกัด 2–3 คน/ช่อง</div></div>
+      <div class="stat"><div class="k">ตัวอย่าง 2 คน → เหลืออุปกรณ์</div><div class="v">${fmt(d.equip2)}</div><div class="u">กก. สำหรับเครื่องมือ/วัสดุ</div></div>
+      <div class="stat"><div class="k">ใช้กำลังขา (DL+SWL)</div><div class="v">${(d.legUtil*100).toFixed(0)}%</div><div class="u">${d.swlOk?'ผ่าน — ปลอดภัย':'เกินพิกัด!'}</div></div>
+    </div>
+    <div class="callout ${d.swlOk?'ok':'bad'}" style="margin:10px 0 0"><b>สรุป:</b> วางคน+อุปกรณ์รวมได้ ≤ <b>${fmt(d.swlPlat)} กก. ต่อพื้น 1 ช่อง</b>${S.nPlat>1?` (รวมทุกพื้น ≤ ${fmt(d.swlTotal)} กก.)`:''} — โครงเหล็กต้องทนได้ ≥ 2 เท่าของน้ำหนักใช้งานตามกฎหมาย</div>`;
+  // bom
+  const tb=document.querySelector('#bom tbody');tb.innerHTML='';
+  d.rows.forEach(r=>{const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r[0]}</td><td class="r">${r[1]===0?'–':fmt(r[1])}</td><td>${r[2]}</td>`;tb.appendChild(tr);});
+  document.getElementById('bomQty').textContent=fmt(d.qtySum)+' ชิ้น';
+  document.getElementById('bomCost').textContent='ราคาวัสดุ ≈ '+fmt(d.cost)+' ฿';
+  // notes
+  let notes=[];
+  if(d.free&&S.base==='caster')notes.push('ตั้งอิสระ/เคลื่อนที่ได้ตามอัตราส่วน 3:1 — <b>ล็อกเบรกล้อทุกครั้งก่อนขึ้นทำงาน</b> และห้ามเคลื่อนย้ายขณะมีคน/วัสดุอยู่ด้านบน');
+  else if(d.free)notes.push('อยู่ในเกณฑ์ตั้งอิสระ — แนะนำกางขาค้ำยันเสริมเมื่อใช้กลางแจ้ง/มีลม');
+  if(!d.free&&S.n<=4)notes.push('อัตราส่วนเกินเกณฑ์ จึง <b>ตั้งอิสระไม่ได้</b> — ในอาคารให้กางขาค้ำยันขยายฐาน; กลางแจ้งให้ยึดโยงโครงสร้างอย่างน้อย 1 ระดับ');
+  if(!d.free&&S.n>=5&&S.n<=6)notes.push('<b>บังคับยึดโยงกับโครงสร้างถาวร</b> ทุก 2 ลิฟต์ — ห้ามตั้งอิสระเด็ดขาด ตรวจจุดยึดทุกจุดก่อนใช้งาน');
+  if(S.n>=7)notes.push('<b>ต้องให้วิศวกรโยธา (กว.) คำนวณ/รับรอง/ควบคุมการติดตั้ง</b> และตรวจสอบแรงลม+ฐานรากเป็นกรณีพิเศษ');
+  notes.push('ปูแผ่นทางเดินเต็มพื้น ยึดตะขอครบ มีราวกันตก (บน+กลาง) + ขอบกันของตก ทุกพื้นทำงาน/ชานพัก');
+  document.getElementById('notes').innerHTML=notes.map(n=>`<li>${n}</li>`).join('');
+}
+
+/* ---------- advanced fields ---------- */
+const advDefs=[
+  ['ความกว้างโครง W (ม.)','W',3],['ความสูง/ลิฟต์ (ม.)','lift',2],['ช่วงเสา Bay (ม.)','bay',3],
+  ['ราวกันตก (ม.)','guard',2],['ความสูงฐาน (ม.)','jackH',2],
+  ['น้ำหนักบรรทุกออกแบบ (กก./ตร.ม.)','duty',0],['น้ำหนักต่อคน + PPE (กก.)','personW',0],['จำนวนพื้นใช้พร้อมกัน','nPlat',0],
+  ['น้ำหนักใช้งาน-พื้นบน (กก.)','LLtop',0],['น้ำหนักใช้งาน-ชานพัก (กก.)','LLland',0],
+  ['กำลังรับต่อขา (กก.)','legCap',0],['ระยะยึดโยงดิ่งสูงสุด (ม.)','tieSp',2],
+];
+const adv=document.getElementById('adv');
+advDefs.forEach(([lab,key,dec])=>{
+  const f=document.createElement('div');f.className='field';
+  f.innerHTML=`<label>${lab}</label><input type="number" step="${dec?Math.pow(10,-dec):1}" value="${S[key]}">`;
+  const inp=f.querySelector('input');
+  inp.addEventListener('input',()=>{const v=parseFloat(inp.value);if(!isNaN(v)){S[key]=v;render();}});
+  adv.appendChild(f);
+});
+
+/* ---------- controls ---------- */
+const nRange=document.getElementById('nRange'),nNum=document.getElementById('nNum');
+function setN(v){v=Math.max(1,Math.min(10,Math.round(v)));S.n=v;nRange.value=v;nNum.value=v;render();}
+nRange.addEventListener('input',()=>setN(+nRange.value));
+nNum.addEventListener('input',()=>setN(+nNum.value));
+document.getElementById('baseSeg').addEventListener('click',e=>{if(e.target.dataset.v){
+  S.base=e.target.dataset.v;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target));render();}});
+document.getElementById('instSeg').addEventListener('click',e=>{if(e.target.dataset.v){
+  S.install=e.target.dataset.v;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target));render();}});
+document.getElementById('dlSvg').addEventListener('click',()=>{
+  const svg=document.getElementById('theSVG').outerHTML;
+  const blob=new Blob([svg],{type:'image/svg+xml'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`นั่งร้าน_${S.n}ชั้น_${S.base==='caster'?'ล้อ':'แจ็ค'}.svg`;a.click();});
+document.getElementById('prn').addEventListener('click',()=>window.print());
+
+render();
+</script>
+</body></html>
